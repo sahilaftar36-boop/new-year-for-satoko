@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8fa">
+  <meta name="description" content="A little world, made just for Satoko. A New Year friendship gift from far away.">
+  <title>A little world for Satoko ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#503947;--muted:#987d89;--rose:#df91ac;--rose-deep:#c66f91;--blush:#fff0f4;--paper:#fffdfd;--line:#f1dce4;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',sans-serif;--shadow:0 24px 80px rgba(151,94,119,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:#fffafb;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;overflow-x:hidden}button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #d4789b;outline-offset:4px}::selection{background:#f4cada;color:#593d4a}
+    .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.ambient:before,.ambient:after{content:'';position:absolute;width:46vw;height:46vw;min-width:300px;min-height:300px;border-radius:50%;filter:blur(90px);opacity:.33}.ambient:before{background:#ffe0e9;top:-22vw;left:-18vw}.ambient:after{background:#f8e5f3;right:-24vw;bottom:-25vw}.sky-particle{position:absolute;left:var(--x);top:var(--y);font-size:var(--size);color:var(--tone);opacity:0;animation:float-up var(--duration) linear var(--delay) infinite;filter:drop-shadow(0 2px 8px rgba(211,123,157,.3))}@keyframes float-up{0%{transform:translate3d(0,30px,0) rotate(0);opacity:0}12%{opacity:.62}80%{opacity:.38}100%{transform:translate3d(var(--drift),-110vh,0) rotate(35deg);opacity:0}}@keyframes twinkle{0%,100%{opacity:.38;transform:scale(.78)}50%{opacity:1;transform:scale(1.18)}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,130,162,.2)}50%{box-shadow:0 0 0 10px rgba(217,130,162,0)}}@keyframes flicker{0%,100%{opacity:.5;transform:scale(.82)}45%{opacity:1;transform:scale(1.1)}70%{opacity:.72;transform:scale(.94)}}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .page{position:relative;z-index:1}.music-toggle{position:fixed;z-index:20;right:18px;top:17px;display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid rgba(233,205,216,.8);border-radius:99px;background:rgba(255,253,253,.8);backdrop-filter:blur(12px);box-shadow:0 8px 25px rgba(127,82,101,.08);font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .25s,background .25s}.music-toggle:hover{transform:translateY(-2px);background:white}.music-icon{display:flex;align-items:center;gap:2px;height:14px}.music-icon i{width:2px;height:5px;border-radius:2px;background:var(--rose-deep)}.music-toggle[aria-pressed=true] .music-icon i{animation:wave .65s ease-in-out infinite alternate}.music-icon i:nth-child(2){animation-delay:.2s}.music-icon i:nth-child(3){animation-delay:.4s}@keyframes wave{to{height:13px}}
+    .intro{min-height:100svh;display:grid;place-items:center;padding:80px 22px 48px;text-align:center;position:relative;transition:opacity .8s,transform .8s}.intro.leaving{opacity:0;transform:scale(1.03);pointer-events:none}.intro-card{max-width:760px;animation:rise 1s both}.eyebrow{color:var(--rose-deep);font-size:10px;text-transform:uppercase;letter-spacing:.28em;font-weight:700}.intro h1{margin:19px 0 10px;font:500 clamp(4rem,12vw,8.3rem)/.9 var(--serif);letter-spacing:-.055em;color:#684656}.intro h1 span{color:var(--rose-deep)}.intro-sub{font:italic clamp(1.4rem,3.4vw,2.15rem)/1.35 var(--serif);color:#937683;margin:23px 0 38px}.bow{display:block;font-size:35px;line-height:1;margin-bottom:23px;animation:bob 3.5s ease-in-out infinite}.primary-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 27px;border:1px solid #d790aa;border-radius:99px;color:white;background:linear-gradient(135deg,#e8a8bd,#cf7c9b);box-shadow:0 13px 32px rgba(201,117,150,.24);font-size:13px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:transform .25s,box-shadow .25s}.primary-btn:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(201,117,150,.3)}.intro .primary-btn{animation:pulse 2.5s ease-in-out infinite}.tiny-note{margin-top:24px;color:#b49da7;font-size:11px;letter-spacing:.1em}.sparkle{position:absolute;color:#e6a6bb;font-size:17px;animation:twinkle 2.4s ease-in-out infinite}.sparkle.s1{left:17%;top:26%}.sparkle.s2{right:19%;top:32%;animation-delay:.7s}.sparkle.s3{left:24%;bottom:21%;animation-delay:1.3s}.sparkle.s4{right:21%;bottom:25%;animation-delay:.3s}
+    #gift[hidden]{display:none}#gift{opacity:0;transition:opacity .8s}#gift.ready{opacity:1}.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:12px 20px;background:rgba(255,250,251,.75);backdrop-filter:blur(16px);border-bottom:1px solid rgba(241,220,228,.7)}.nav{display:flex;align-items:center;justify-content:center;gap:clamp(11px,2.7vw,35px);flex-wrap:wrap}.nav a{font-size:10px;text-decoration:none;color:#9c7e8b;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}.nav a:hover{color:var(--rose-deep)}.brand-mark{position:absolute;left:20px;font:600 21px var(--serif);color:#bd7893}.section{position:relative;padding:clamp(76px,11vw,136px) 22px}.container{width:min(100%,1020px);margin:0 auto}.section-kicker{text-align:center;color:var(--rose-deep);font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase}.section-title{margin:10px 0 14px;text-align:center;font:500 clamp(2.7rem,6.5vw,4.6rem)/1 var(--serif);letter-spacing:-.025em;color:#674555}.section-intro{max-width:510px;margin:0 auto 45px;text-align:center;color:var(--muted);font-size:13px}.letter-section{padding-top:86px}.letter-wrap{max-width:730px;margin:0 auto;position:relative;padding:clamp(28px,7vw,72px);border:1px solid rgba(238,215,225,.9);border-radius:6px 6px 80px 6px;background:linear-gradient(145deg,rgba(255,255,255,.93),rgba(255,248,250,.87));box-shadow:var(--shadow)}.letter-wrap:before{content:'♡';position:absolute;right:29px;top:18px;color:#e8b4c5;font:34px var(--serif)}.letter-wrap:after{content:'';position:absolute;left:22px;top:22px;width:20px;height:20px;border-top:1px solid #e9c6d3;border-left:1px solid #e9c6d3}.letter-heading{margin:0 0 22px;font:italic 1.7rem var(--serif);color:#b16e89}.letter-copy{white-space:pre-line;font:500 clamp(1.15rem,2.5vw,1.55rem)/1.65 var(--serif);color:#735866}.letter-copy .sign{color:#bc718e}.letter-footer{display:flex;justify-content:flex-end;margin-top:30px;color:#b38a9a;font:italic 1.25rem var(--serif)}
+    .open-section{background:linear-gradient(180deg,rgba(255,244,247,.55),rgba(255,250,251,0))}.envelope-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.envelope-card{grid-column:span 2;min-width:0}.envelope-card:nth-child(4){grid-column:2/span 2}.envelope-card:nth-child(5){grid-column:4/span 2}.envelope{width:100%;height:100%;min-height:225px;padding:23px 18px 21px;border:1px solid #eed9e1;border-radius:16px;background:rgba(255,255,255,.8);box-shadow:0 12px 36px rgba(150,98,122,.07);cursor:pointer;text-align:center;transition:transform .35s,box-shadow .35s,border-color .35s}.envelope:hover{transform:translateY(-6px);border-color:#e5b6c8;box-shadow:0 20px 42px rgba(150,98,122,.13)}.envelope-art{position:relative;display:grid;place-items:center;width:78px;height:60px;margin:0 auto 17px;border-radius:9px;background:linear-gradient(150deg,#fff3f6,#f9dfe8);color:#ca819c;font-size:30px}.envelope-art:before{content:'';position:absolute;inset:0;border:1px solid #edcbd7;border-radius:9px;clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%)}.envelope-art:after{content:'♡';position:absolute;top:15px;font-size:15px;color:#bf7591}.env-label{display:block;font:600 1.5rem/1.05 var(--serif);color:#765564}.env-hint{display:block;margin-top:9px;color:#b69ba6;font-size:10px;letter-spacing:.14em;text-transform:uppercase}.envelope[aria-expanded=true]{background:#fff8fa;border-color:#dfadc0}.envelope[aria-expanded=true] .envelope-art{background:#f7dbe5}.note-panel{margin-top:13px;padding:19px 20px;border:1px solid #f0dce4;border-radius:13px;background:rgba(255,255,255,.92);font:italic 1.3rem/1.45 var(--serif);color:#876a78;animation:rise .35s both}.note-panel[hidden]{display:none}
+    .memory-section{overflow:hidden}.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}.memory-card{position:relative;padding:12px 12px 21px;background:white;border:1px solid #f0e0e6;box-shadow:0 16px 40px rgba(142,96,118,.1);transform:rotate(var(--tilt));transition:transform .35s,box-shadow .35s}.memory-card:hover{transform:rotate(0) translateY(-7px);box-shadow:0 22px 50px rgba(142,96,118,.16)}.memory-window{height:205px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#fff 5%,transparent 50%),linear-gradient(145deg,#fff5f7,#fbe7ee 52%,#f2e7f3)}.memory-window:before,.memory-window:after{content:'✦';position:absolute;color:#e3a6bb;animation:twinkle 3s ease-in-out infinite}.memory-window:before{left:22%;top:19%;font-size:17px}.memory-window:after{right:20%;top:29%;font-size:12px;animation-delay:.8s}.memory-window .placeholder-icon{font-size:40px;color:#d69ab0;opacity:.76}.memory-caption{padding:16px 8px 0;text-align:center;font:italic 1.28rem/1.15 var(--serif);color:#856675}.memory-caption small{display:block;margin-top:7px;font:10px var(--sans);color:#b39aa5;letter-spacing:.1em;text-transform:uppercase}.scrap-note{margin:31px auto 0;max-width:490px;text-align:center;color:#aa909c;font:italic 1.1rem var(--serif)}
+    .shinpei-section{overflow:hidden;background:radial-gradient(ellipse at center,rgba(255,226,237,.95),rgba(255,241,246,.74) 48%,rgba(255,248,250,.3) 78%)}.firefly-sky{position:absolute;inset:0;pointer-events:none}.firefly{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:#fff6ba;box-shadow:0 0 8px 3px #f6dc94,0 0 22px 8px rgba(241,202,121,.45);animation:flicker var(--time) ease-in-out var(--delay) infinite}.shinpei-card{position:relative;max-width:770px;margin:34px auto 0;padding:clamp(38px,8vw,78px) 24px;text-align:center;border:1px solid rgba(242,203,218,.78);border-radius:180px 180px 12px 12px;background:rgba(255,255,255,.49);box-shadow:0 25px 90px rgba(178,117,144,.08)}.shinpei-line{font:500 clamp(1.8rem,4.3vw,3rem)/1.32 var(--serif);color:#765263}.shinpei-line + .shinpei-line{margin-top:9px;color:#b26e88}.firefly-caption{margin:24px 0 0;color:#ad8998;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+    .secret-section{padding-bottom:120px}.secret-card{max-width:670px;margin:38px auto 0;padding:clamp(28px,6vw,56px);text-align:center;border-radius:24px;background:linear-gradient(135deg,#fff,#fff4f7);border:1px solid #f1dbe4;box-shadow:var(--shadow)}.secret-trigger{display:grid;place-items:center;width:100%;padding:0;border:0;background:transparent;cursor:pointer}.lock-envelope{display:grid;place-items:center;width:100px;height:77px;margin:0 auto 20px;border:1px solid #e9c6d3;border-radius:13px;background:linear-gradient(145deg,#fff8fa,#f7dce6);color:#c17a96;font-size:35px;transition:transform .3s}.secret-trigger:hover .lock-envelope{transform:translateY(-5px) rotate(-4deg)}.secret-teaser{font:italic clamp(1.5rem,3.5vw,2rem)/1.2 var(--serif);color:#79596a}.secret-hint{display:block;margin-top:11px;font-size:10px;color:#b398a4;letter-spacing:.16em;text-transform:uppercase}.secret-reveal{overflow:hidden;max-height:0;opacity:0;transition:max-height .7s ease,opacity .5s,padding .5s;margin-top:0}.secret-reveal.open{max-height:240px;opacity:1;padding-top:24px;margin-top:24px;border-top:1px solid #f0dce4}.secret-message{font:italic clamp(1.55rem,4vw,2.25rem)/1.35 var(--serif);color:#b26e88}.secret-message small{display:block;margin-top:9px;font:12px var(--sans);color:#aa8c99}
+    .final-section{min-height:690px;display:grid;place-items:center;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 80%,#fff,#fff4f7 62%,#f9e7ef)}.final-content{max-width:700px;position:relative;z-index:2}.year-mark{font:500 clamp(5rem,18vw,11rem)/.83 var(--serif);letter-spacing:-.06em;color:#d994ad;text-shadow:0 10px 40px rgba(204,125,155,.18)}.final-copy{margin:27px 0 32px;font:500 clamp(1.4rem,3.5vw,2.25rem)/1.38 var(--serif);color:#765361}.firework{position:absolute;width:5px;height:5px;left:var(--x);top:var(--y);border-radius:50%;background:var(--color);box-shadow:0 0 0 0 var(--color);opacity:0;animation:firework var(--speed) ease-out var(--delay) infinite}@keyframes firework{0%{opacity:0;box-shadow:0 0 0 0 var(--color),0 0 0 0 var(--color),0 0 0 0 var(--color)}15%{opacity:1}100%{opacity:0;box-shadow:0 -42px 0 -2px var(--color),35px -20px 0 -2px var(--color),36px 19px 0 -2px var(--color),0 42px 0 -2px var(--color),-35px 20px 0 -2px var(--color),-35px -20px 0 -2px var(--color)}}.hug-message{min-height:30px;margin:20px 0 0;color:#a76f86;font:italic 1.3rem var(--serif);opacity:0;transform:translateY(8px);transition:.4s}.hug-message.visible{opacity:1;transform:translateY(0)}.footer{padding:24px;text-align:center;color:#b59ca7;font-size:10px;letter-spacing:.1em}.footer span{color:#cf8ca6}
+    .heart-burst{position:fixed;z-index:30;left:var(--x);top:var(--y);pointer-events:none;color:#d67f9e;font-size:var(--size);animation:burst 1.5s ease-out forwards}@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.2);opacity:0}}
+    @media(max-width:680px){.brand-mark{display:none}.topbar{padding:10px 14px}.nav{gap:8px 17px}.nav a{font-size:9px}.music-toggle{right:11px;top:11px;padding:9px 11px}.music-toggle .music-label{display:none}.intro{padding-top:82px}.sparkle.s1{left:10%;top:22%}.sparkle.s2{right:9%;top:30%}.sparkle.s3{left:12%;bottom:20%}.sparkle.s4{right:11%;bottom:23%}.envelope-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.envelope-card,.envelope-card:nth-child(4),.envelope-card:nth-child(5){grid-column:auto}.envelope{min-height:206px;padding:19px 11px}.env-label{font-size:1.34rem}.memory-grid{grid-template-columns:1fr;max-width:350px;margin:35px auto 0;gap:20px}.memory-card:nth-child(2){transform:rotate(2deg)}.memory-window{height:225px}.section-intro{margin-bottom:34px}.letter-wrap{border-bottom-right-radius:52px}.section{padding-left:18px;padding-right:18px}.final-section{min-height:620px}}
+    @media(max-width:380px){.nav{gap:6px 12px}.nav a{font-size:8px}.envelope-grid{gap:9px}.envelope{min-height:194px}.envelope-art{transform:scale(.88);margin-bottom:11px}.section-title{font-size:2.45rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.ambient{display:none}}
+  </style>
+</head>
+<body>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn gentle instrumental music on"><span class="music-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-label">Music off</span></button>
+  <main class="page">
+    <section class="intro" id="intro" aria-labelledby="intro-title">
+      <span class="sparkle s1" aria-hidden="true">✧</span><span class="sparkle s2" aria-hidden="true">✦</span><span class="sparkle s3" aria-hidden="true">✧</span><span class="sparkle s4" aria-hidden="true">✦</span>
+      <div class="intro-card"><span class="bow" aria-hidden="true">🎀</span><div class="eyebrow">a little new year gift</div><h1 id="intro-title">Hey <span>Satoko</span></h1><p class="intro-sub">Someone made a little world<br>just for you...</p><button class="primary-btn" id="openGift" type="button">Open Your Surprise <span aria-hidden="true">♡</span></button><div class="tiny-note">made with a little love, from far away</div></div>
+    </section>
+    <div id="gift" hidden>
+      <header class="topbar"><a href="#top" class="brand-mark" aria-label="Back to top">s. ♡</a><nav class="nav" aria-label="Main navigation"><a href="#letter">A letter</a><a href="#open-when">Open when</a><a href="#memories">Memory world</a><a href="#shinpei">A little story</a></nav></header>
+      <section class="section letter-section" id="letter"><div class="container"><div class="section-kicker">just for you, satoko</div><h2 class="section-title">A letter for you</h2><p class="section-intro">A few things I wanted you to know as this new year begins.</p><article class="letter-wrap"><h3 class="letter-heading">hey satoko</h3><div class="letter-copy">i know we are miles apart and i can't be there beside you to celebrate this new year but i wanted to make something special for you
+
+it's funny how someone can become an important part of your life without even planning it
+
+thank you for all the random talks the laughs and all those little moments
+
+i hope this new year brings you happiness success and countless reasons to smile
+
+you deserve beautiful things
+
+happy new year satoko 🤍</div><div class="letter-footer">always cheering you on ♡</div></article></div></section>
+      <section class="section open-section" id="open-when"><div class="container"><div class="section-kicker">little notes for later</div><h2 class="section-title">Open when...</h2><p class="section-intro">Pick an envelope. There’s a small reminder waiting inside—and you can close it whenever you like.</p><div class="envelope-grid">
+        <article class="envelope-card"><button class="envelope" type="button" aria-expanded="false" aria-controls="note-sad"><span class="envelope-art" aria-hidden="true">✉</span><span class="env-label">you’re sad</span><span class="env-hint">tap to open ♡</span></button><div class="note-panel" id="note-sad" hidden>Hey, it’s okay to have a not-so-good day. You don’t have to fix everything right now. Take a breath, be gentle with yourself, and remember that someone far away is rooting for you. 🤍</div></article>
+        <article class="envelope-card"><button class="envelope" type="button" aria-expanded="false" aria-controls="note-miss"><span class="envelope-art" aria-hidden="true">✉</span><span class="env-label">you miss me</span><span class="env-hint">tap to open ♡</span></button><div class="note-panel" id="note-miss" hidden>Distance is just the space between our messages—not a measure of how much I care. Imagine the biggest hug traveling all the way to you. Saving a real one for later. 🫶</div></article>
+        <article class="envelope-card"><button class="envelope" type="button" aria-expanded="false" aria-controls="note-sleep"><span class="envelope-art" aria-hidden="true">✉</span><span class="env-label">you can’t sleep</span><span class="env-hint">tap to open ♡</span></button><div class="note-panel" id="note-sleep" hidden>Let the day go, little by little. Unclench your shoulders, breathe in slowly, and let the quiet hold you for a while. Tomorrow can wait until morning. 🌙</div></article>
+        <article class="envelope-card"><button class="envelope" type="button" aria-expanded="false" aria-controls="note-motivation"><span class="envelope-art" aria-hidden="true">✉</span><span class="env-label">you need a push</span><span class="env-hint">tap to open ♡</span></button><div class="note-panel" id="note-motivation" hidden>You’ve made it through every hard day so far. You don’t need to do it all at once—one tiny step is still a step. I believe in you, Satoko. ✨</div></article>
+        <article class="envelope-card"><button class="envelope" type="button" aria-expanded="false" aria-controls="note-smile"><span class="envelope-art" aria-hidden="true">✉</span><span class="env-label">you want to smile</span><span class="env-hint">tap to open ♡</span></button><div class="note-panel" id="note-smile" hidden>Hi, this is your official reminder that you are very easy to care about, your smile is lovely, and you deserve an unreasonable amount of cute things today. That’s all. Carry on. 🎀</div></article>
+      </div></div></section>
+      <section class="section memory-section" id="memories"><div class="container"><div class="section-kicker">blank pages, for whenever</div><h2 class="section-title">Our little memory world</h2><p class="section-intro">A tiny scrapbook with room for all the moments still waiting to happen.</p><div class="memory-grid"><article class="memory-card" style="--tilt:-2deg"><div class="memory-window"><span class="placeholder-icon" aria-hidden="true">♡</span></div><div class="memory-caption">A little space for us<small>photo / screenshot goes here</small></div></article><article class="memory-card" style="--tilt:1.4deg"><div class="memory-window"><span class="placeholder-icon" aria-hidden="true">✧</span></div><div class="memory-caption">A moment to keep<small>photo / screenshot goes here</small></div></article><article class="memory-card" style="--tilt:-1deg"><div class="memory-window"><span class="placeholder-icon" aria-hidden="true">☁</span></div><div class="memory-caption">The next page is ours<small>photo / screenshot goes here</small></div></article></div><p class="scrap-note">I left these pages open on purpose—no made-up memories, just room for yours. ♡</p></div></section>
+      <section class="section shinpei-section" id="shinpei"><div class="firefly-sky" aria-hidden="true"><i class="firefly" style="--x:14%;--y:28%;--time:3s;--delay:.2s"></i><i class="firefly" style="--x:81%;--y:20%;--time:2.6s;--delay:1s"></i><i class="firefly" style="--x:72%;--y:71%;--time:3.4s;--delay:.5s"></i><i class="firefly" style="--x:22%;--y:74%;--time:2.8s;--delay:1.3s"></i><i class="firefly" style="--x:53%;--y:14%;--time:3.2s;--delay:.8s"></i><i class="firefly" style="--x:91%;--y:52%;--time:2.7s;--delay:.1s"></i></div><div class="container"><div class="section-kicker">a small firefly moment</div><h2 class="section-title">The Shinpei reference</h2><div class="shinpei-card"><p class="shinpei-line">even shinpei has his own unforgettable story...</p><p class="shinpei-line">and somehow i got my own unexpected favourite person too</p><div class="firefly-caption">some stories find you when you least expect them ✧</div></div></div></section>
+      <section class="section secret-section" id="secret"><div class="container"><div class="section-kicker">psst... a tiny secret</div><h2 class="section-title">One more little thing</h2><p class="section-intro">This envelope is just for you. No peeking until you’re ready.</p><div class="secret-card"><button class="secret-trigger" id="secretTrigger" type="button" aria-expanded="false" aria-controls="secretReveal"><span class="lock-envelope" aria-hidden="true">♡</span><span class="secret-teaser">Satoko, there's one thing I haven't forgotten...</span><span class="secret-hint" id="secretHint">tap to unlock the envelope ♡</span></button><div class="secret-reveal" id="secretReveal" aria-live="polite"><div class="secret-message">agli baar real life mai kiss dene aaunga 🤍<small>so don't forget that promise hehe</small></div></div></div></div></section>
+      <section class="section final-section" id="final"><div class="firework" style="--x:18%;--y:30%;--color:#edb0c6;--speed:3.5s;--delay:.2s"></div><div class="firework" style="--x:78%;--y:23%;--color:#ead48a;--speed:4s;--delay:1.4s"></div><div class="firework" style="--x:84%;--y:66%;--color:#d5b6df;--speed:3.8s;--delay:.8s"></div><div class="firework" style="--x:13%;--y:70%;--color:#f2b1ab;--speed:4.3s;--delay:2s"></div><div class="final-content"><div class="section-kicker">here’s to a new beginning</div><div class="year-mark" aria-label="Happy New Year">2026</div><p class="final-copy">thank you for becoming one of the unexpected and beautiful parts of my life<br><br>stay happy keep smiling and never stop being yourself<br><br>happy new year satoko 🤍</p><button class="primary-btn" id="hugButton" type="button">One More Hug From Far Away <span aria-hidden="true">♡</span></button><p class="hug-message" id="hugMessage" aria-live="polite">Sending you the biggest virtual hug until we meet again.</p></div></section>
+      <footer class="footer">a little world made just for <span>satoko</span> ♡</footer>
+    </div>
+  </main>
+  <script>
+    const intro = document.getElementById('intro');
+    const gift = document.getElementById('gift');
+    document.getElementById('openGift').addEventListener('click', () => {
+      intro.classList.add('leaving');
+      window.setTimeout(() => {
+        intro.hidden = true;
+        gift.hidden = false;
+        requestAnimationFrame(() => gift.classList.add('ready'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 650);
+    });
+
+    document.querySelectorAll('.envelope').forEach((button) => {
+      button.addEventListener('click', () => {
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        const opening = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(opening));
+        panel.hidden = !opening;
+        button.querySelector('.env-hint').textContent = opening ? 'tap to close ♡' : 'tap to open ♡';
+      });
+    });
+
+    const secretTrigger = document.getElementById('secretTrigger');
+    secretTrigger.addEventListener('click', () => {
+      const opening = secretTrigger.getAttribute('aria-expanded') !== 'true';
+      secretTrigger.setAttribute('aria-expanded', String(opening));
+      document.getElementById('secretReveal').classList.toggle('open', opening);
+      document.getElementById('secretHint').textContent = opening ? 'the secret is yours ♡' : 'tap to unlock the envelope ♡';
+    });
+
+    const hugMessage = document.getElementById('hugMessage');
+    document.getElementById('hugButton').addEventListener('click', (event) => {
+      hugMessage.classList.add('visible');
+      const rect = event.currentTarget.getBoundingClientRect();
+      for (let i = 0; i < 16; i += 1) {
+        const heart = document.createElement('span');
+        const angle = (Math.PI * 2 * i) / 16;
+        heart.className = 'heart-burst';
+        heart.textContent = i % 3 === 0 ? '✦' : '♡';
+        heart.style.setProperty('--x', `${rect.left + rect.width / 2}px`);
+        heart.style.setProperty('--y', `${rect.top + rect.height / 2}px`);
+        heart.style.setProperty('--dx', `${Math.cos(angle) * (65 + Math.random() * 45)}px`);
+        heart.style.setProperty('--dy', `${Math.sin(angle) * (55 + Math.random() * 45)}px`);
+        heart.style.setProperty('--rot', `${Math.random() * 60 - 30}deg`);
+        heart.style.setProperty('--size', `${12 + Math.random() * 13}px`);
+        document.body.appendChild(heart);
+        heart.addEventListener('animationend', () => heart.remove(), { once: true });
+      }
+    });
+
+    const ambient = document.getElementById('ambient');
+    const symbols = ['♡', '✧', '✦', '·'];
+    const colors = ['#e4a4b9', '#d9b8d5', '#f1c8a5'];
+    for (let i = 0; i < 23; i += 1) {
+      const particle = document.createElement('span');
+      particle.className = 'sky-particle';
+      particle.textContent = symbols[i % symbols.length];
+      particle.style.setProperty('--x', `${(i * 43 + 11) % 100}%`);
+      particle.style.setProperty('--y', `${(i * 61 + 83) % 110}%`);
+      particle.style.setProperty('--size', `${9 + (i % 4) * 4}px`);
+      particle.style.setProperty('--tone', colors[i % colors.length]);
+      particle.style.setProperty('--duration', `${17 + (i % 7) * 3}s`);
+      particle.style.setProperty('--delay', `${-((i * 3) % 26)}s`);
+      particle.style.setProperty('--drift', `${(i % 2 ? 1 : -1) * (20 + (i % 5) * 12)}px`);
+      ambient.appendChild(particle);
+    }
+
+    const musicToggle = document.getElementById('musicToggle');
+    let audioContext;
+    let musicTimer;
+    let noteIndex = 0;
+    const melody = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23, 261.63, 329.63, 392, 523.25, 440, 392, 349.23, 293.66];
+    function playNote() {
+      if (!audioContext || audioContext.state !== 'running') return;
+      const now = audioContext.currentTime;
+      const oscillator = audioContext.createOscillator();
+      const volume = audioContext.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.value = melody[noteIndex % melody.length];
+      volume.gain.setValueAtTime(0.0001, now);
+      volume.gain.exponentialRampToValueAtTime(0.032, now + 0.07);
+      volume.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+      oscillator.connect(volume);
+      volume.connect(audioContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 1.08);
+      oscillator.addEventListener('ended', () => { oscillator.disconnect(); volume.disconnect(); }, { once: true });
+      noteIndex += 1;
+    }
+    musicToggle.addEventListener('click', async () => {
+      const turningOn = musicToggle.getAttribute('aria-pressed') !== 'true';
+      if (turningOn) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          musicToggle.querySelector('.music-label').textContent = 'Music unavailable';
+          musicToggle.setAttribute('aria-label', 'Gentle instrumental music is not supported in this browser');
+          return;
+        }
+        audioContext ??= new AudioContextClass();
+        await audioContext.resume();
+        playNote();
+        musicTimer = window.setInterval(playNote, 700);
+      } else {
+        window.clearInterval(musicTimer);
+        if (audioContext) await audioContext.suspend();
+      }
+      musicToggle.setAttribute('aria-pressed', String(turningOn));
+      musicToggle.querySelector('.music-label').textContent = turningOn ? 'Music on' : 'Music off';
+      musicToggle.setAttribute('aria-label', turningOn ? 'Turn gentle instrumental music off' : 'Turn gentle instrumental music on');
+    });
+  </script>
+</body>
+</html>
