@@ -4,6 +4,6 @@ A dreamy, mobile-first New Year friendship gift made as a single static page. It
 
 ## Publish with GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` deploys the site from `main`. If Pages is not enabled for this repository yet, enable it in **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. Once the workflow succeeds, the site will be available at:
+The workflow in `.github/workflows/pages.yml` deploys the site from `main` and asks GitHub to enable Pages automatically. Once the workflow succeeds, the site will be available at:
 
 <https://sahilaftar36-boop.github.io/new-year-for-satoko/>
